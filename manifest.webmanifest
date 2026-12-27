@@ -1,0 +1,29 @@
+{
+ "name": "Battle of the Gods",
+ "short_name": "Battle Gods",
+ "description": "A free turn-based tactics game. Build a squad of knights, dragons and other mythical creatures, then outsmart the computer.",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "background_color": "#3f9b3a",
+ "theme_color": "#3f9b3a",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
