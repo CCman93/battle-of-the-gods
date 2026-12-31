@@ -35,7 +35,7 @@ input{background:#fff;width:100%}input::placeholder{color:#6d6585}
 .el{display:inline-flex;align-items:center;gap:4px;padding:1px 9px 1px 7px;border-radius:99px;border:2px solid var(--ink);font-weight:800;font-size:14px;line-height:19px;white-space:nowrap}.el svg{width:13px;height:13px;fill:currentColor}
 .el.fire{background:#c9341a;color:#fff}.el.water{background:#1763c9;color:#fff}.el.storm{background:#ffd02e;color:#1d1533}.el.nature{background:#1f7a3a;color:#fff}.el.none{background:#e4e0ea;color:#1d1533}
 .shd{position:relative;margin-top:4px;height:22px;border:2px solid var(--ink);border-radius:7px;background:#e3f6ff;overflow:hidden;text-align:center;font-size:15px;line-height:18px}.shd i{position:absolute;left:0;top:0;bottom:0;background:#7fd4ff}.shd b{position:relative;color:#1d1533}
-.blk{margin-top:5px;font-size:15px;line-height:1.25}.blk b{font-size:17px}.blk .up{color:#14703a}.blk .down{color:#b3261e}
+.blk{margin-top:5px;font-size:15px;line-height:1.25}.blk b{font-size:17px}.blk .up{color:#14703a}.blk .down{color:#b3261e}.reb{display:inline-flex;align-items:center;gap:4px;margin-top:5px;padding:1px 9px 1px 7px;border:2px solid var(--ink);border-radius:99px;background:#ffd02e;font-weight:800;font-size:14px;line-height:19px}.reb svg{width:13px;height:13px;fill:#c9341a}.reb.off{background:#e4e0ea}.reb.off svg{fill:#8a8399}
 .stats{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:15px}
 .pick{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:8px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--mid)}.pick img{width:60px;height:60px;border-radius:10px;background:#bfe0ff;border:2px solid var(--ink)}
 .full{grid-column:1/-1}.pick b{font-size:17px}.stats b{font-size:15px}.step{display:flex;align-items:center;gap:6px}.step button{width:44px;padding:0;font-size:22px}.step output{font-weight:800;width:14px;text-align:center}
@@ -68,25 +68,25 @@ const BEATS={fire:'nature',nature:'storm',storm:'water',water:'fire'};
 const T={
  oath:{name:'Oathguard',role:'Knight',cost:4,hp:48,arm:6,mv:3,dmg:20,block:.75,rec:1,kind:'melee',how:'Shield knight. Strikes one neighbor and is very hard to hurt from the front.'},
  pike:{name:'Thornpike',role:'Knight',cost:4,hp:42,arm:4,mv:4,dmg:18,block:.55,rec:2,kind:'line',reach:2,how:'Spears two squares deep in a straight line, hitting everyone there, friends included.'},
- cent:{name:'Centaur',role:'Archer',cost:4,hp:34,arm:2,mv:5,dmg:18,block:.35,rec:2,kind:'shot',min:2,max:5,how:'Shoots 2 to 5 squares away. The arrow flies over anything.'},
+ cent:{name:'Centaur',role:'Archer',cost:4,hp:34,arm:2,mv:5,dmg:16,block:.35,rec:2,kind:'shot',min:2,max:5,how:'Shoots 2 to 5 squares away. The arrow flies over anything.'},
  gryph:{name:'Gryphon',role:'Raider',cost:4,hp:34,arm:1,mv:6,dmg:16,block:.45,rec:1,kind:'melee',fly:1,back:8,how:'Flies over everything. Its talons do 8 extra damage from behind.'},
  mino:{name:'Minotaur',role:'Bruiser',cost:5,hp:54,arm:3,mv:4,dmg:18,block:.3,rec:2,kind:'ram',how:'A hit throws the target back 2 squares, for 9 extra damage if it crashes. A piece it crashes into takes 9 too.'},
- golem:{name:'Basalt Golem',role:'Bruiser',cost:6,hp:74,arm:7,mv:3,dmg:23,block:0,rec:2,kind:'quake',how:'Slams everyone beside it, friends included. Never blocks, but its stone skin soaks up physical hits.'},
+ golem:{name:'Basalt Golem',role:'Bruiser',cost:6,hp:74,arm:0,mv:3,dmg:23,block:0,rec:3,kind:'quake',how:'Slams everyone beside it, friends included. Never blocks and wears no armor, but has the most health of all.'},
  drake:{name:'Cinder Dragon',role:'Dragon',cost:7,hp:52,arm:3,mv:4,dmg:18,block:.35,rec:3,kind:'line',reach:3,fly:1,magic:1,el:'fire',how:'Breathes fire 3 squares deep in a straight line, friends included. Flies.'},
  phoenix:{name:'Phoenix',role:'Mage',cost:7,hp:24,arm:0,mv:4,dmg:14,block:.2,rec:3,kind:'burst',max:3,fly:1,magic:1,el:'fire',how:'Bursts a plus shape up to 3 squares away, friends included. Rises once from its ashes with 14 health.'},
  naiad:{name:'Rime Naiad',role:'Mage',cost:5,hp:30,arm:0,mv:3,dmg:14,block:.25,rec:2,kind:'shot',min:1,max:4,magic:1,el:'water',fx:'chill',how:'Ice bolt up to 4 squares away. The target must rest 1 extra turn.'},
- kelpie:{name:'Kelpie',role:'Trickster',cost:4,hp:38,arm:1,mv:4,dmg:11,block:.35,rec:1,kind:'pull',reach:4,magic:1,el:'water',how:'A water whip, up to 4 squares in a straight line, drags the enemy next to it.'},
+ kelpie:{name:'Kelpie',role:'Trickster',cost:4,hp:38,arm:1,mv:4,dmg:11,block:.35,rec:1,kind:'pull',reach:4,magic:1,el:'water',how:'A water whip, up to 4 squares in a straight line, reaches over anyone in the way and drags the enemy next to it.'},
  djinn:{name:'Storm Djinn',role:'Mage',cost:6,hp:32,arm:0,mv:3,dmg:16,block:.25,rec:3,kind:'chain',max:3,magic:1,el:'storm',how:'Lightning strikes up to 3 squares away, then jumps to 2 more enemies nearby, weaker each time.'},
  sphinx:{name:'Sphinx',role:'Guardian',cost:4,hp:38,arm:3,mv:3,dmg:16,block:.5,rec:2,kind:'ward',max:4,el:'storm',how:'Wraps a friend within 4 squares in a water shield that soaks up 16 damage. It lasts until used up.'},
  dryad:{name:'Dryad',role:'Trickster',cost:4,hp:30,arm:0,mv:4,dmg:14,block:.3,rec:2,kind:'shot',min:1,max:4,magic:1,el:'nature',fx:'root',how:'Roots an enemy up to 4 squares away, so it cannot move for 2 of its turns.'},
  treant:{name:'Treant',role:'Bruiser',cost:6,hp:62,arm:3,mv:3,dmg:20,block:.45,rec:1,kind:'melee',el:'nature',regen:2,how:'Heavy branches hit one neighbor. Regrows 2 health at the end of each of your turns.'},
  hydra:{name:'Marsh Hydra',role:'Dragon',cost:5,hp:48,arm:2,mv:4,dmg:16,block:.35,rec:1,kind:'melee',el:'nature',fx:'venom',how:'Its bite leaves venom: 4 damage a turn for 3 turns.'},
- uni:{name:'Lanternist',role:'Healer',cost:4,hp:32,arm:0,mv:4,dmg:17,block:.35,rec:2,kind:'mend',max:3,how:'Heals a friend within 3 squares and cures venom and roots.'}
+ uni:{name:'Lanternist',role:'Healer',cost:4,hp:32,arm:0,mv:4,dmg:12,block:.35,rec:4,kind:'mend',how:'Heals your whole team for 12 health, itself included, however far away. Cures venom and roots too.'}
 };
 // every board looks the same from both sides, so neither player has an edge
 const half=a=>a.concat(a.filter(([x,y])=>x!==C||y!==C).map(([x,y])=>[10-x,10-y]));
-// the island is a four-lobed clover: stepped corners and a notch in the middle of each side
-const cutAt=(x,y)=>{const a=Math.min(x,10-x),b=Math.min(y,10-y);return a+b<3||(a===0&&y===C)||(b===0&&x===C)};
+// the island is a rounded clover: 3 squares missing at each corner and a notch in the middle of each side
+const cutAt=(x,y)=>{const a=Math.min(x,10-x),b=Math.min(y,10-y);return a+b<2||(a===0&&y===C)||(b===0&&x===C)};
 const CUT=[];for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(cutAt(x,y))CUT.push([x,y]);
 const gap=(s,x,y)=>!!s.shape&&cutAt(x,y);
 const MAPS=[
@@ -124,14 +124,17 @@ function strike(s,u,x,y,d,k=1){const t=T[u.t],v=T[d.t],a=angle(d,x,y);let dmg=t.
   if(t.back&&a==='back')dmg+=t.back;
   if(t.magic&&BEATS[t.el]===v.el){dmg*=1.3;strong=true}
   return{id:d.id,a,strong,dmg:Math.max(1,Math.round(dmg)-(t.magic?0:v.arm)),p:t.magic?1:1-blockChance(d,a)}}
+// the healer's light reaches everyone on its side who is hurt, poisoned or rooted
+const ails=(o,side)=>!o.dead&&o.side===side&&(o.hp<T[o.t].hp||o.root>0||o.venom>0);
 function hits(s,u,x,y,tx,ty){
   const t=T[u.t],k=t.kind,out=[],foe=(a,b)=>{const o=at(s,a,b);return o&&o.side!==u.side?o:null};
   if(k==='melee'||k==='shot'||k==='ram'){const o=foe(tx,ty);if(o){const h=strike(s,u,x,y,o);if(k==='ram')h.push=[Math.sign(tx-x),Math.sign(ty-y)];out.push(h)}}
-  else if(k==='line'||k==='pull'){const dx=Math.sign(tx-x),dy=Math.sign(ty-y);if(dx&&dy)return out;
+  else if(k==='pull'){const o=foe(tx,ty),n=dist(x,y,tx,ty);if(o&&n<=t.reach&&(tx===x||ty===y)){const h=strike(s,u,x,y,o);h.pull=[Math.sign(x-tx),Math.sign(y-ty),n-1];out.push(h)}}
+  else if(k==='line'){const dx=Math.sign(tx-x),dy=Math.sign(ty-y);if(dx&&dy)return out;
     for(let i=1;i<=t.reach;i++){const a=x+dx*i,b=y+dy*i;if(!inB(a,b)||rock(s,a,b))break;const o=at(s,a,b);if(!o||o.id===u.id)continue;
-      // spears and fire hit whoever stands in the way, friends too; the water whip only grabs enemies
-      if(k==='line'||o.side!==u.side){const h=strike(s,u,x,y,o);if(k==='pull')h.pull=[-dx,-dy,i-1];out.push(h)}if(k==='pull')break}}
-  else if(k==='mend'){const o=at(s,tx,ty);if(o&&o.side===u.side)out.push({id:o.id,dmg:-Math.min(t.dmg,T[o.t].hp-Math.round(o.hp)),p:1,cure:true})}
+      // spears and fire hit whoever stands in the way, friends too
+      out.push(strike(s,u,x,y,o))}}
+  else if(k==='mend'){for(const o of s.u)if(ails(o,u.side))out.push({id:o.id,dmg:-Math.min(t.dmg,T[o.t].hp-Math.round(o.hp)),p:1,cure:true})}
   else if(k==='ward'){const o=at(s,tx,ty);if(o&&o.side===u.side)out.push({id:o.id,dmg:0,ward:t.dmg,p:1})}
   else if(k==='burst'){for(const[a,b]of[[0,0],...DIR]){const X=tx+a,Y=ty+b;if(X===x&&Y===y)out.push(strike(s,u,x,y,{...u,x,y}));else{const o=at(s,X,Y);if(o&&o.id!==u.id)out.push(strike(s,u,x,y,o))}}}
   else if(k==='chain'){let c=foe(tx,ty);const used=new Set();for(let i=0;c&&i<3;i++){used.add(c.id);out.push(strike(s,u,x,y,c,[1,.65,.4][i]));let b=null,bd=3;for(const o of s.u)if(!o.dead&&o.side!==u.side&&!used.has(o.id)){const d=dist(o.x,o.y,c.x,c.y);if(d<bd){bd=d;b=o}}c=b}}
@@ -139,17 +142,17 @@ function hits(s,u,x,y,tx,ty){
   return out}
 // the exact squares an attack travels through, so it can be shown before striking
 function path(s,u,tx,ty){const t=T[u.t],out=[],dx=Math.sign(tx-u.x),dy=Math.sign(ty-u.y);
-  if(t.kind==='line'||t.kind==='pull'){for(let i=1;i<=t.reach;i++){const a=u.x+dx*i,b=u.y+dy*i;if(!inB(a,b)||rock(s,a,b))break;out.push([a,b])}}
+  if(t.kind==='line'){for(let i=1;i<=t.reach;i++){const a=u.x+dx*i,b=u.y+dy*i;if(!inB(a,b)||rock(s,a,b))break;out.push([a,b])}}
   else if(t.kind==='burst'){for(const[a,b]of[[0,0],...DIR])if(inB(tx+a,ty+b)&&!gap(s,tx+a,ty+b))out.push([tx+a,ty+b])}
   else if(t.kind==='quake'){for(const[a,b]of DIR)if(inB(u.x+a,u.y+b)&&!gap(s,u.x+a,u.y+b))out.push([u.x+a,u.y+b])}
-  else if(t.kind==='chain')for(const h of hits(s,u,u.x,u.y,tx,ty)){const o=s.u.find(q=>q.id===h.id);out.push([o.x,o.y])}
+  else if(t.kind==='chain'||t.kind==='mend')for(const h of hits(s,u,u.x,u.y,tx,ty)){const o=s.u.find(q=>q.id===h.id);out.push([o.x,o.y])}
   else out.push([tx,ty]);return out}
 function aims(s,u,x,y){
   const t=T[u.t],k=t.kind,out=[];
   if(k==='burst'){const seen=new Set();for(const e of s.u)if(!e.dead&&e.side!==u.side)for(const[a,b]of[[0,0],...DIR]){const X=e.x+a,Y=e.y+b,d=dist(x,y,X,Y);if(inB(X,Y)&&!gap(s,X,Y)&&d>0&&d<=t.max&&!seen.has(X+Y*N)){seen.add(X+Y*N);out.push([X,Y])}}return out}
+  if(k==='mend')return s.u.some(o=>ails(o,u.side))?[[x,y]]:out; // aimed at its own square
   for(const o of s.u){if(o.dead||o.id===u.id)continue;const d=dist(x,y,o.x,o.y),foe=o.side!==u.side;let ok=false;
-    if(k==='mend')ok=!foe&&d<=t.max&&(o.hp<T[o.t].hp||o.root>0||o.venom>0);
-    else if(k==='ward')ok=!foe&&d<=t.max&&!o.sh;
+    if(k==='ward')ok=!foe&&d<=t.max&&!o.sh;
     else if(!foe)continue;
     else if(k==='melee'||k==='quake'||k==='ram')ok=d===1;
     else if(k==='shot')ok=d>=t.min&&d<=t.max;
@@ -172,8 +175,11 @@ function act(s,u,tx,ty,rng){const t=T[u.t],list=hits(s,u,u.x,u.y,tx,ty),log=[];
     if(h.cure){d.hp-=h.dmg;d.venom=d.root=0;continue}
     if(rng&&rng()>=h.p){r.blocked=true;d.g=Math.max(0,d.g||0)+1;r.f=d.f=faceTo(d.x,d.y,u.x,u.y);continue}
     if(rng)d.g=d.g>0?0:Math.max(-3,(d.g||0)-1);const p=rng?1:h.p;
-    if(p>.5){const go=h.push||h.pull;if(go){const n=h.pull?h.pull[2]:2;r.path=[];
-      for(let i=0;i<n;i++){const X=d.x+go[0],Y=d.y+go[1];if(!inB(X,Y)||rock(s,X,Y)||at(s,X,Y)){if(h.push){h.dmg+=9;r.dmg=h.dmg;r.crash=true;const o=inB(X,Y)&&at(s,X,Y);if(o){const q={id:o.id,a:'front',dmg:9,bump:true};log.push(q);harm(o,9,p,q)}}break}d.x=X;d.y=Y;r.path.push([X,Y])}}
+    if(p>.5){const go=h.push;
+      // the whip lifts its catch over anyone in between and sets it down on the free square closest to the Kelpie
+      if(h.pull){const[a,b,n]=h.pull;r.path=[];for(let i=n;i>0;i--){const X=d.x+a*i,Y=d.y+b*i;if(rock(s,X,Y)||at(s,X,Y))continue;d.x=X;d.y=Y;r.path.push([X,Y]);break}}
+      if(go){r.path=[];
+      for(let i=0;i<2;i++){const X=d.x+go[0],Y=d.y+go[1];if(!inB(X,Y)||rock(s,X,Y)||at(s,X,Y)){h.dmg+=9;r.dmg=h.dmg;r.crash=true;const o=inB(X,Y)&&at(s,X,Y);if(o){const q={id:o.id,a:'front',dmg:9,bump:true};log.push(q);harm(o,9,p,q)}break}d.x=X;d.y=Y;r.path.push([X,Y])}}
       if(t.fx==='chill'&&d.wait<3){d.wait++;r.fx='Chilled'}if(t.fx==='root'){d.root=2;r.fx='Rooted'}if(t.fx==='venom'){d.venom=3;r.fx='Venom'}}
     harm(d,h.dmg,p,r)}
   if(!alive(s,1-u.side).length)s.tie=u.side;
@@ -244,7 +250,7 @@ const FOESETS=[
  {n:'Riddle of Tides',s:2,d:'Drags you out of line, then bites. Shields and healing in support.',l:[['oath',3,8],['kelpie',4,8],['golem',5,8],['hydra',6,8],['oath',7,8],['kelpie',3,9],['naiad',4,9],['sphinx',5,9],['cent',6,9],['uni',4,10]]},
  {n:'Ember and Oak',s:2,d:'A sturdy middle with a dragon and a phoenix on one side.',l:[['treant',3,8],['pike',4,8],['golem',5,8],['drake',7,8],['cent',3,9],['dryad',4,9],['phoenix',6,9],['uni',6,10]]}];
 // how to play each one when it is yours, in the same order
-const SETTIPS=['Hold the front row still and let your archers and healer do the work.','Slow them with roots and ice, and keep both healers behind the treants.','Let the golems and knights block while ice, lightning and arrows wear them down.','Get your dragons and flyers in early, before they can set up.','Hit hard in the middle and send the gryphons around behind them.','Aim lightning and fire where their pieces stand close together.','A bit of everything. A good squad to learn with.','Drag a piece out of their line, then bite it with the hydras.','Hold the middle and strike with the dragon and phoenix from one side.'];
+const SETTIPS=['Hold the front row still and let your archers and healer do the work.','Slow them with roots and ice, and keep both healers behind the treants.','Let the golems and knights hold the line while ice, lightning and arrows wear them down.','Get your dragons and flyers in early, before they can set up.','Hit hard in the middle and send the gryphons around behind them.','Aim lightning and fire where their pieces stand close together.','A bit of everything. A good squad to learn with.','Drag a piece out of their line, then bite it with the hydras.','Hold the middle and strike with the dragon and phoenix from one side.'];
 // pick a formation of the wanted style (-1 is any), never the same one twice in a row, and sometimes mirrored
 function pickFoe(style,last,rng=Math.random){let c=FOESETS.map((_,i)=>i).filter(i=>style<0||FOESETS[i].s===style);const d=c.filter(i=>i!==last);if(d.length)c=d;return{i:c[Math.floor(rng()*c.length)],m:rng()<.5?1:0}}
 const foeList=f=>FOESETS[f.i].l.map(q=>q[0]),foePlace=f=>FOESETS[f.i].l.map(([,x,y])=>[f.m?10-x:x,y]);
@@ -355,7 +361,10 @@ drake(s,c){const R=0xd8322c,B=0xffcf80;
     s.ball(R,[.2,.32,-.2],[.12,.16,.16]);s.limb(R,[[.21,.26,-.2],[.24,.12,-.26],[.22,.05,-.12]],[.08,.05,.05]);s.limb(R,[[.17,.42,.16],[.24,.24,.24],[.21,.06,.26]],[.08,.05,.045]);for(const a of[-1,0,1]){s.cone(BONEC,[.21+a*.04,.03,.34],.018,.001,.08,[1.57,0,0]);s.cone(BONEC,[.22+a*.04,.03,-.04],.018,.001,.08,[1.57,0,0])}
     s.part('wing',[.12,.62,-.06],1);s.limb(R,[[.12,.62,-.06],[.4,.98,-.14],[.86,1.02,-.24]],[.05,.035,.02]);s.plate(c.main,[[0,0],[.3,.36],[.78,.42],[.84,.16],[.62,.2],[.54,-.04],[.36,.06],[.24,-.14],[.05,-.06]],[.12,.6,-.06],[-.12,.12,0],.015);for(const p of[[.7,.84],[.56,.6],[.28,.5]])s.limb(R,[[.4,.98,-.13],[(.4+p[0])/2+.03,(.98+p[1])/2,-.12],[p[0],p[1],-.1]],[.022,.016,.006])});s.part();
   s.limb(R,[[0,.44,-.34],[.06,.26,-.6],[.24,.16,-.72],[.42,.2,-.6]],[.15,.1,.06,.02]);s.plate(c.main,[[0,.09],[.1,0],[0,-.09],[-.04,0]],[.44,.21,-.6],[1.3,0,.6],.02);for(let i=0;i<5;i++)s.cone(BONEC,[0,.7+.015*i-(i>2?(i-2)*.04:0),.08-i*.1],.035,.001,.12,[-.5,0,0]);s.part('head');for(let i=0;i<3;i++)s.cone(BONEC,[0,.76+i*.12,.13-i*.01],.03,.001,.1,[-1.2,0,0])},
-phoenix(s,c){const A=0xf2701d,Y=0xffc93c,Rr=0xc42f1b;
+phoenix(s,c,re){const A=re?0xffa21a:0xf2701d,Y=re?0xfff2a0:0xffc93c,Rr=re?0xff4a12:0xc42f1b;
+  // risen from its ashes: hotter colors, a tall crown of fire and burning wing tips
+  if(re){for(const[a,h]of[[-.6,.2],[-.3,.32],[0,.42],[.3,.32],[.6,.2]])s.limb(a%.6?0xffd23a:Y,[[a*.08,1.1,.16],[a*.28,1.12+h*.55,.08],[a*.36,1.12+h,-.04]],[.045,.05,.003],'g');
+    s.both(()=>{s.part('wing',[.1,.7,0],1);for(const[x,y,l,r]of[[.42,.98,.3,-.25],[.6,1.04,.36,-.45],[.78,1.02,.34,-.7],[.86,.86,.26,-1.05]])s.plate(r<-.5?0xff7a1a:0xffd23a,[[-.07,0],[-.1,l*.4],[-.02,l*.62],[-.03,l],[.07,l*.55],[.09,l*.25],[.05,0]],[x,y,-.04],[-.2,0,r],.015,'g');s.part()})}
   s.ball(A,[0,.6,0],[.17,.22,.24],[.4,0,0]);s.ball(Y,[0,.6,.1],[.12,.17,.14]);s.limb(A,[[0,.72,.1],[0,.92,.17],[0,1.04,.2]],[.13,.085,.08]);s.ball(A,[0,1.06,.22],[.09,.09,.1]);s.cone(DK,[0,1.04,.35],.035,.001,.13,[1.7,0,0]);s.eyes(.06,1.09,.29,0xffffff,.02);
   for(const a of[-.35,0,.35])s.limb(Y,[[0,1.12,.18],[a*.2,1.24,.1],[a*.45,1.32,0]],[.03,.03,.004],'g');
   s.both(()=>{s.part('wing',[.1,.7,0],1);feather(s,Rr,Y,[.1,.7,0],[-.35,-.1,.62],1.12);s.plate(Y,[[0,0],[.3,.12],[.46,.02],[.26,-.1]],[.12,.7,.05],[-.35,-.1,.62],.03,'g');s.part();s.limb(GOLD,[[.07,.42,.02],[.08,.25,.04],[.08,.12,.08]],[.035,.02,.018])});
@@ -412,12 +421,21 @@ uni(s,c){const W=0xf3e8d2,W2=0xd9c6a0,H=0x6b3f2a,LT=0xffd978; // the Lanternist:
 const FLOAT={gryph:.18,phoenix:.12,drake:.08,djinn:.12},SIZE={drake:1.12,golem:1.04,treant:1.04,hydra:1.02,mino:1};
 const MATS={};function mats(){if(MATS.m)return MATS;MATS.m=skinMat('skin');MATS.s=skinMat('metal');MATS.ink=inkMat(.0105);MATS.rest=new THREE.MeshToonMaterial({color:lin(0x5b5d70),gradientMap:ramp()});MATS.g=new THREE.MeshBasicMaterial({vertexColors:true,toneMapped:false});return MATS}
 const GEO={};
-function creature(t,side){const k=t+side;if(!GEO[k]){const s=Sculpt();SCULPT[t](s,TEAMC[side]);GEO[k]=s.done()}
+// living fire around a reborn Phoenix: two flat cards that always face the camera, one behind the bird and one low in front
+let FLG;function flames(mm){FLG=FLG||new THREE.PlaneGeometry(1,1);const g=new THREE.Group();for(const f of[0,1]){const k='flame'+f,m=new THREE.Mesh(FLG,mm[k]=mm[k]||new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uT:CLOCK,uF:{value:f}},
+  vertexShader:`uniform float uF;varying vec2 vQ;void main(){vQ=vec2(uv.x*2.-1.,uv.y);float k=length(modelMatrix[1].xyz);vec4 e=modelViewMatrix*vec4(0.,.05,0.,1.);vec3 up=(viewMatrix*vec4(0.,1.,0.,0.)).xyz,bk=normalize(cross(vec3(1.,0.,0.),up));e.xyz+=(vec3(position.x*mix(1.7,1.1,uF),0.,0.)+up*(position.y+.5)*mix(2.05,.78,uF)+bk*mix(-.2,.42,uF))*k;gl_Position=projectionMatrix*e;}`,
+  fragmentShader:`uniform float uT,uF;varying vec2 vQ;float h(float p){return fract(sin(p*127.1+uF*41.)*43758.5453);}
+    // rows of pointed tongues; every tongue grows and shrinks in its own time and leans as it rises
+    float row(float x,float y,float t,float n,float o){float s=x*n+o+sin(y*5.-t*4.+o)*.22*y,i=floor(s),f=1.-abs(fract(s)*2.-1.);return pow(f,1.25)*(.62+.38*sin(h(i+o)*6.28+t*(3.+3.*h(i+o+9.))));}
+    float top(vec2 q,float t,float k){float x=q.x*k,e=pow(max(0.,1.-x*x),mix(.8,.55,uF));return e*(.24+.72*max(row(x,q.y,t,1.9,.5),.8*row(x,q.y,t*1.2,2.6,3.2)))/pow(k,1.5)-q.y;}
+    void main(){float t=floor(uT*12.)/12.+uF*7.;vec2 q=vQ;q.y-=.02;float base=q.y+.02-q.x*q.x*mix(.34,.16,uF);if(base<0.)discard;
+    if(top(q*vec2(.95,1.),t,1.)<-.035)discard;vec3 c=vec3(.3,.04,.06);if(top(q,t,1.)>0.&&base>.018)c=vec3(.93,.19,.08);if(top(q,t,1.28)>0.&&base>.04)c=vec3(1.,.5,.08);if(top(q,t,1.85)>0.&&base>.06)c=vec3(1.,.86,.3);gl_FragColor=vec4(c,1.);}`}));m.renderOrder=f?5:0;m.raycast=()=>{};m.frustumCulled=false;g.add(m)}return g}
+function creature(t,side,re){const k=t+side+(re?'r':'');if(!GEO[k]){const s=Sculpt();SCULPT[t](s,TEAMC[side],re);GEO[k]=s.done()}
   const g=new THREE.Group(),rig=new THREE.Group(),b=new THREE.Group(),mm=mats(),parts={rig};for(const[n,geo]of Object.entries(GEO[k])){const q=geo.userData.part,mt=n.split('/').pop(),m=new THREE.Mesh(geo,mt==='m'?(mm['m:'+SKIN_OF[t]]=mm['m:'+SKIN_OF[t]]||skinMat('skin')):mm[mt]);m.castShadow=true;m.receiveShadow=mt!=='g';if(mt!=='g')m.add(new THREE.Mesh(geo,mm.ink));if(q){if(!parts[q]){const e=parts[q]=new THREE.Group();e.home=geo.userData.pivot;e.position.set(...e.home);b.add(e)}parts[q].add(m)}else b.add(m)}
   b.scale.setScalar(SIZE[t]||1);b.position.y=.1;rig.add(b);g.add(rig);g.body=b;g.rig=rig;g.parts=parts;g.t=t;
   if(!GEO['base'+side]){const q=Sculpt(),c=TEAMC[side];q.lathe(DK,[[0,0],[.43,0],[.44,.03],[.4,.09],[0,.09]]);q.ring(c.main,[0,.05,0],.425,.03,[1.57,0,0]);q.plate(c.main,[[-.13,0],[.13,0],[0,.17]],[0,.085,.4],[1.57,0,0],.05);GEO['base'+side]=q.done()}
   for(const[n,geo]of Object.entries(GEO['base'+side])){const m=new THREE.Mesh(geo,mm[n]);m.castShadow=m.receiveShadow=true;m.own=mm[n];if(n!=='g')m.add(new THREE.Mesh(geo,mm.ink));(g.base=g.base||[]).push(m);g.add(m)}
-  return g}
+  g.re=!!re;if(re)g.add(flames(mm));return g}
 // ===== Animation: each entry is part:{property:[wind-up, strike]}. r* are turns, x/y/z are shifts. =====
 const ATTACK={
  oath:{arm:{rx:[-1.7,.55]},off:{z:[-.05,-.12]},rig:{ry:[.35,-.3],rx:[-.12,.2],z:[-.14,.34]}},
@@ -620,13 +638,18 @@ function env(r){const s=new THREE.Scene(),b=(c,p,z)=>{const m=new THREE.Mesh(new
 function tune(r){r.outputEncoding=THREE.sRGBEncoding;r.toneMapping=THREE.NoToneMapping}
 function portraits(){const r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.debug.checkShaderErrors=false;r.setSize(168,168);tune(r);const s=new THREE.Scene();s.environment=env(r);light(s);const c=new THREE.OrthographicCamera(-.82,.82,.82,-.82,.1,20);c.position.set(3,2.6,5);c.lookAt(0,.66,0);
   for(const t in T){const g=creature(t,0);s.add(g);r.render(s,c);PORT[t]=r.domElement.toDataURL('image/png');s.remove(g)}
-  r.setSize(400,260);const f=new THREE.OrthographicCamera(-.52,.52,.338,-.338,.1,20);for(const t in T)for(const d of[0,1]){const g=creature(t,d),[y,z]=HEAD[t],q=d?-1:1;s.add(g);f.position.set(1.5*q,y+.8,z+4);f.lookAt(0,y+.1,z);r.render(s,f);FACE[t+d]=r.domElement.toDataURL('image/png');s.remove(g)}
-  for(const k in GEO)for(const n in GEO[k])GEO[k][n].dispose();for(const k in MATS){MATS[k].dispose();delete MATS[k]}r.dispose();r.forceContextLoss()}
+  const rb=creature('phoenix',0,1);s.add(rb);r.render(s,c);PORT.reborn=r.domElement.toDataURL('image/png');s.remove(rb);
+  // the close-up faces are only seen in a match, so they are drawn one by one after the menu is up
+  const f=new THREE.OrthographicCamera(-.52,.52,.338,-.338,.1,20),todo=[];for(const t in T)for(const d of[0,1])todo.push([t,d]);todo.push(['phoenix',0,1],['phoenix',1,1]);let on=true;
+  const one=([t,d,re])=>{const g=creature(t,d,re),[y,z]=HEAD[t],q=d?-1:1;s.add(g);f.position.set(1.5*q,y+.8,z+4);f.lookAt(0,y+.1,z);r.render(s,f);FACE[t+d+(re?'r':'')]=r.domElement.toDataURL('image/png');s.remove(g)};
+  const step=()=>{if(!on)return;if(todo.length){if(r.domElement.width!==400)r.setSize(400,260);one(todo.shift());setTimeout(step,40)}else{on=false;s.environment.dispose();r.dispose();r.forceContextLoss()}};
+  faceNow=k=>{const i=todo.findIndex(([t,d,re])=>t+d+(re?'r':'')===k);if(i>=0){if(r.domElement.width!==400)r.setSize(400,260);one(todo.splice(i,1)[0])}return FACE[k]};setTimeout(step,600)}
+let faceNow=k=>FACE[k];
 function init3(){portraits();R=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});R.debug.checkShaderErrors=false;tune(R);R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;stage.prepend(R.domElement);
   scene=new THREE.Scene();scene.environment=env(R);light(scene,true);marksG=new THREE.Group();fxG=new THREE.Group();rocksG=new THREE.Group();scene.add(marksG,fxG,rocksG);FX=makeFx({G:fxG,tween,calm,cam:()=>cam,canvas:()=>R.domElement,screenDir:(a,b)=>{const q=cam.quaternion.clone().invert(),d=b.clone().sub(a).applyQuaternion(q);return[Math.hypot(d.x,d.y),Math.atan2(d.y,d.x)]}});
   cam=new THREE.OrthographicCamera(-8,8,8,-8,.1,80);const ro=new ResizeObserver(fit);ro.observe(stage);fit();requestAnimationFrame(loop)}
 let pads='';const land0=()=>innerWidth>innerHeight,padsOf=()=>{const s=phase==='setup'||phase==='lobby',h=stage.clientHeight;return wide()?[s?410:0,0]:land0()?[s?310:0,0]:[0,s?h*.5:h*.3]};function fit(){if(!R)return;const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h);const[pr,pb]=padsOf();pads=pr+'/'+pb;
-  const s=me?-1:1,W=w-pr,H=h-pb,a=W/H,B=landShape?6.05:7.9,D=landShape?4.75:5.9;let hw=B,hh=hw/a;if(hh<D){hh=D;hw=hh*a}hw/=view.z;hh/=view.z;
+  const s=me?-1:1,W=w-pr,H=h-pb,a=W/H,B=landShape?6.7:7.9,D=landShape?5.2:5.9;let hw=B,hh=hw/a;if(hh<D){hh=D;hw=hh*a}hw/=view.z;hh/=view.z;
   const mx=Math.max(0,B-hw),my=Math.max(0,D-hh);view.x=Math.max(-mx,Math.min(mx,view.x));view.y=Math.max(-my,Math.min(my,view.y));
   Object.assign(cam,{left:-hw,right:hw+2*hw*pr/W,top:hh,bottom:-hh-2*hh*pb/H});cam.position.set(20*s,26,20*s);cam.lookAt(0,0,0);cam.translateX(view.x);cam.translateY(view.y+.3);cam.updateProjectionMatrix();cam.updateMatrixWorld();dirty=true}
 const PV=()=>new THREE.Vector3();
@@ -637,7 +660,7 @@ let frame=0,last=0,slow=0,ratio=0;function loop(t){requestAnimationFrame(loop);f
   for(const[id,m]of units){const u=m.u,fl=FLOAT[u.t];if(!calm){m.g.body.position.y=.1+(fl?fl+Math.sin(t/480+id)*.05:0);const k=(SIZE[u.t]||1);m.g.body.scale.set(k,k*(1+Math.sin(t/700+id*2)*.012),k)}}
   if(sky&&!calm)sky.step(dt,t/1000);hoverTick();R.render(scene,cam);dirty=false}
 function sync(){dirty=true;const live=new Set();
-  for(const u of G.u){if(u.dead)continue;live.add(u.id);let m=units.get(u.id);if(!m||m.u.t!==u.t){if(m)drop(u.id);m={g:creature(u.t,u.side)};scene.add(m.g);units.set(u.id,m)}
+  for(const u of G.u){if(u.dead)continue;live.add(u.id);let m=units.get(u.id);if(!m||m.u.t!==u.t||m.g.re!==!!u.re){if(m)drop(u.id);m={g:creature(u.t,u.side,u.re)};scene.add(m.g);units.set(u.id,m)}
     m.u=u;m.g.position.set(wx(u.x),0,wx(u.y));m.g.rotation.y=rotOf(u.f);
     if(u.sh>0){if(!m.bub)m.g.add(m.bub=bubble());fill(m,u.sh)}else unbub(m);
     const off=u.wait>0&&phase!=='setup';for(const b of m.g.base)b.material=off?MATS.rest:b.own}
@@ -651,7 +674,8 @@ async function shieldHit(v,D,took,left){const b=v.bub;if(!b)return;const u=b.mat
   if(left>0)return;const p=v.g.position.clone();p.y=.75;FX.water(p);FX.lines(p,0xd8f8ff,.7);await tween(200,k=>{b.scale.copy(s).multiplyScalar(1+k*.35);u.uO.value=1-k});unbub(v)}
 function drop(id){const m=units.get(id);unbub(m);scene.remove(m.g);units.delete(id)}
 function wipe(o){while(o.children.length){const c=o.children[0];o.remove(c);c.geometry?.dispose();c.material?.dispose?.()}}
-function rocks(){const S=G.shape?1:0,V=ENVS[G.env]?G.env:0;if(!land||landShape!==S||landEnv!==V){if(land){scene.remove(land);land.traverse(m=>m.geometry?.dispose())}land=terrain(S,V);landShape=S;landEnv=V;scene.add(land);const e=ENVS[V];SUN.color.setHex(e.sun);HEMI.color.setHex(e.sky);HEMI.groundColor.setHex(e.sky);scene.background=lin(e.lo);if(sky){scene.remove(sky);sky.geometry.dispose();sky.material.dispose()}sky=weather(e.fx);scene.add(sky)}const solid=G.rocks.filter(([x,y])=>!gap(G,x,y));while(rocksG.children.length)rocksG.remove(rocksG.children[0]);solid.forEach(([x,y],i)=>{const g=ruin(i%Math.ceil(solid.length/2));g.position.copy(vec(x,y));g.rotation.y=i*1.57;rocksG.add(g)})}
+function rocks(){if(G.shape&&G.map===3)G.rocks=CUT; // a match saved before the corners grew gets the new squares too
+  const S=G.shape?1:0,V=ENVS[G.env]?G.env:0;if(!land||landShape!==S||landEnv!==V){if(land){scene.remove(land);land.traverse(m=>m.geometry?.dispose())}land=terrain(S,V);landShape=S;landEnv=V;scene.add(land);const e=ENVS[V];SUN.color.setHex(e.sun);HEMI.color.setHex(e.sky);HEMI.groundColor.setHex(e.sky);scene.background=lin(e.lo);if(sky){scene.remove(sky);sky.geometry.dispose();sky.material.dispose()}sky=weather(e.fx);scene.add(sky)}const solid=G.rocks.filter(([x,y])=>!gap(G,x,y));while(rocksG.children.length)rocksG.remove(rocksG.children[0]);solid.forEach(([x,y],i)=>{const g=ruin(i%Math.ceil(solid.length/2));g.position.copy(vec(x,y));g.rotation.y=i*1.57;rocksG.add(g)})}
 function sq(x,y,c,o=.55,ring=0){const g=ring?new THREE.RingGeometry(.66-ring,.66,4,1):new THREE.PlaneGeometry(.88,.88);if(ring)g.rotateZ(Math.PI/4);g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false,side:THREE.DoubleSide}));m.position.copy(vec(x,y,ring?.045:.03));m.renderOrder=ring?2:1;marksG.add(m);return m}
 const unit=()=>sel==null?null:G.u.find(u=>u.id===sel&&!u.dead),mine=u=>u&&u.side===me&&!u.wait&&G.turn===me&&phase==='play'&&!busy;
 let lastSq=null;
@@ -712,7 +736,7 @@ function flash(g,c){if(calm)return;const mt=new THREE.MeshBasicMaterial({color:c
 // where a blow from fx,fy pushes a piece at x,y, as the piece itself sees it
 function blow(g,fx,fy,x,y){let a=x-fx,b=y-fy;const l=Math.hypot(a,b);if(!l)return[0,-1];a/=l;b/=l;const r=-g.rotation.y;return[a*Math.cos(r)+b*Math.sin(r),-a*Math.sin(r)+b*Math.cos(r)]}
 // a close-up that slices across the screen before a heavy blow
-async function cutin(u){if(calm||cfg.cut===false)return;const e=$('cut'),mine=u.side===me;e.className='on '+(mine?'l':'r')+' t'+u.side;e.innerHTML=`<div class="band"><img alt="" src="${FACE[u.t+u.side]}"><b>${MOVE[u.t]}!</b></div>`;snd('cut');await wait(820);e.className='';e.innerHTML=''}
+async function cutin(u){if(calm||cfg.cut===false)return;const e=$('cut'),mine=u.side===me;e.className='on '+(mine?'l':'r')+' t'+u.side;e.innerHTML=`<div class="band"><img alt="" src="${faceNow(u.t+u.side+(u.re?'r':''))}"><b>${MOVE[u.t]}!</b></div>`;snd('cut');await wait(820);e.className='';e.innerHTML=''}
 function banner(t){if(calm)return;const e=$('ban');e.textContent=t;e.className='';void e.offsetWidth;e.className='on'}
 async function walk(u,x,y){const c=moves(G,u).find(c=>c.x===x&&c.y===y),p=[];for(let q=c;q&&q.from;q=q.from)p.unshift(q);const m=units.get(u.id),fly=T[u.t].fly;wipe(marksG);
   if(!c)p.push({x,y});for(const q of p){const a=u.x,b=u.y;u.f=faceTo(a,b,q.x,q.y);m.g.rotation.y=rotOf(u.f);if(!fly)snd('step');else if(p.indexOf(q)%2===0)snd('flap');await tween(fly?130:190,k=>m.g.position.set(wx(a+(q.x-a)*k),fly?.55:Math.sin(k*Math.PI)*.16,wx(b+(q.y-b)*k)));u.x=q.x;u.y=q.y}
@@ -721,7 +745,7 @@ async function strikeNow(u,x,y,given){
   wipe(marksG);document.querySelectorAll('.odds').forEach(e=>e.remove());const t=T[u.t],m=units.get(u.id);if(x!==u.x||y!==u.y)u.f=faceTo(u.x,u.y,x,y);m.g.rotation.y=rotOf(u.f);
   const c=t.el?ELC[t.el]:t.kind==='mend'?0xb8ffd8:0xf6ecd6,a=vec(u.x,u.y,.95),b=vec(x,y,.55),P=path(G,u,x,y),d=DIR[u.f];
   const was=new Map(G.u.map(o=>[o.id,[o.x,o.y]])),log=given||act(G,u,x,y,Math.random);
-  if(given)for(const r of given){const o=G.u.find(q=>q.id===r.id);if(r.blocked){if(r.f!=null)o.f=r.f;continue}if(r.path?.length)[o.x,o.y]=r.path[r.path.length-1];if(r.soak)o.sh=Math.max(0,(o.sh||0)-r.soak);if(r.ward)o.sh=r.ward;else o.hp=Math.min(T[o.t].hp,o.hp-r.dmg);if(r.reborn)o.hp=14;if(r.kill){o.hp=0;o.dead=true}}
+  if(given)for(const r of given){const o=G.u.find(q=>q.id===r.id);if(r.blocked){if(r.f!=null)o.f=r.f;continue}if(r.path?.length)[o.x,o.y]=r.path[r.path.length-1];if(r.soak)o.sh=Math.max(0,(o.sh||0)-r.soak);if(r.ward)o.sh=r.ward;else o.hp=Math.min(T[o.t].hp,o.hp-r.dmg);if(r.reborn){o.hp=14;o.re=1}if(r.kill){o.hp=0;o.dead=true}}
   const big=r=>!r.blocked&&(r.kill||r.strong||r.dmg>=25),rot=r=>{const[p,q]=was.get(r.id),A=screen(a),B=screen(vec(p,q,.7));return Math.atan2(A[1]-B[1],B[0]-A[0])};
   if(log.some(big))await cutin(u);
   const HT=calm?0:(t.kind==='quake'||t.kind==='ram'?980:860)*HITAT/1000,far=calm||t.magic&&t.kind==='line'||u.t==='cent'?0:{shot:.34,burst:.34,ward:.34,mend:.34,pull:.23}[t.kind]||0;snd(u.t,{at:HT+far});
@@ -730,12 +754,13 @@ async function strikeNow(u,x,y,given){
   else if(t.kind==='line'){for(const p of P){FX.fire(vec(...p,.5),1.1);await wait(110)}}
   else if(t.kind==='chain'){let s=a;for(const p of P){if(p!==P[0])snd('djinn',{v:.6,r:1.12});const e=vec(...p,.6);FX.bolt(s,e);FX.burst(e,0xffd21e,.5);dirty=true;await wait(170);s=e}}
   else if(t.kind==='pull'){const g=glow(c,.14);await tween(230,k=>g.position.lerpVectors(a,b,k));gone(g);FX.water(b)}
+  else if(t.kind==='mend'){const gs=P.map(p=>[glow(c,.15),vec(...p,.55)]);await tween(340,k=>{for(const[g,e]of gs){g.position.lerpVectors(a,e,k);g.position.y+=Math.sin(k*Math.PI)*1.1}});gs.forEach(q=>gone(q[0]))}
   else{const g=glow(c,t.kind==='shot'&&!t.magic?.07:.15);await tween(340,k=>{g.position.lerpVectors(a,b,k);g.position.y+=Math.sin(k*Math.PI)*1.1});gone(g);(t.kind==='burst'?P:[[x,y]]).forEach(p=>t.kind==='burst'?FX.fire(vec(...p,.5),1.15):0)}
   await Promise.all(log.map(async(r,i)=>{const o=G.u.find(q=>q.id===r.id),v=units.get(r.id),g=v?.g,[p,q]=was.get(r.id);if(!g)return;if(r.blocked&&r.f!=null){const a=g.rotation.y,to=rotOf(r.f),w=Math.atan2(Math.sin(to-a),Math.cos(to-a));g.rotation.y=to;if(Math.abs(w)>.01&&!calm)tween(130,k=>{g.rotation.y=a+w*k})}const D=blow(g,u.x,u.y,p,q),hurt=!r.blocked&&!r.ward&&(r.dmg>0||r.soak),dry=r.soak&&!r.dmg,wet=r.ward?shieldUp(v,r.ward):r.soak?shieldHit(v,D,r.soak,o.sh||0):null;let react=null;
     if(r.blocked){react=play(v,'guard',720,D).done;const l=Math.hypot(u.x-p,u.y-q)||1;FX.shield(vec(p+(u.x-p)/l*.4,q+(u.y-q)/l*.4,.75))}else if(dry){FX.water(vec(p,q,.75));FX.ring(vec(p,q,.75),0xd8f8ff,.7)}else if(hurt&&!r.kill){react=play(v,'hit',620,D).done;flash(g,r.soak&&!r.dmg?0xbfe6ff:0xffffff);FX.hit(t,vec(p,q,.7),rot(r),big(r))}else if(r.kill)FX.hit(t,vec(p,q,.7),rot(r),true);else if(!hurt)r.ward?FX.shield(vec(p,q,.65)):FX.holy(vec(p,q,.6),0x7dffb8);
-    if(r.path?.length)await tween(220,k=>g.position.set(wx(p+(o.x-p)*k),.1,wx(q+(o.y-q)*k)));
+    if(r.path?.length)await tween(220,k=>g.position.set(wx(p+(o.x-p)*k),.1+(t.kind==='pull'?Math.sin(k*Math.PI)*.9:0),wx(q+(o.y-q)*k)));
     pop(o.x,o.y,r.blocked?'Blocked'+(r.c?` (${pct(r.c)} chance)`:''):r.ward?'Shielded':r.dmg<0?'+'+-r.dmg:r.dmg===0?(r.soak?`Absorbed ${r.soak}`:'Cured'):'-'+r.dmg+(r.crash?' crash':''),r.blocked||r.ward||r.soak?'#fff':r.dmg<=0?'#7dffb8':big(r)?'#ffe14a':'#ffffff',0,big(r)?1.5:1);if(r.soak&&!r.kill&&!(o.sh>0))pop(o.x,o.y,'Shield broke','#9fe4ff',r.fx?.9:.45);if(r.fx&&!r.kill)pop(o.x,o.y,r.fx,'#d8f7a0',.45);if(r.reborn)pop(o.x,o.y,'Reborn','#ffd75a',.45);
-    if(r.kill){snd('big');snd('kill',{at:.45})}else if(r.blocked){if(i===0||!log[0].blocked)snd('block')}else if(dry){if(i<3)snd('kelpie',{v:.55,r:1.25})}else if(hurt&&i<3)snd(big(r)?'big':'hit',{v:i?.6:1});if(r.reborn)snd('reborn',{at:.5});
+    if(r.kill){snd('big');snd('kill',{at:.45})}else if(r.blocked){if(i===0||!log[0].blocked)snd('block')}else if(dry){if(i<3)snd('kelpie',{v:.55,r:1.25})}else if(hurt&&i<3)snd(big(r)?'big':'hit',{v:i?.6:1});if(r.reborn){snd('reborn',{at:.5});FX.fire(vec(p,q,.55),1.5)}
     if(r.kill){flash(g,0xffffff);await play(v,'fall',620,D).done;FX.dust(vec(o.x,o.y,.25));await tween(360,k=>{g.scale.setScalar(1-k*.95);g.position.y=-k*.25})}else await react;await wet}));await swing.done;
   sync();await wait(260);return log}
 function events(ev){for(const e of ev||[]){const u=G.u.find(o=>o.id===e.id);if(!u)continue;pop(u.x,u.y,e.kill?'Fallen':e.dmg<0?'+'+-e.dmg:'-'+e.dmg,e.dmg<0?'#a8ffd0':'#d8f7a0')}}
@@ -751,7 +776,7 @@ const statRow=(t,hp)=>`<div class="stats"><span>Health <b>${hp??t.hp}${hp!=null?
 const pct=v=>Math.round(v*100)+'%';
 // the block chance right now, next to the health bar, and how it compares with this kind of piece's usual chance
 const blockLine=u=>{const b=T[u.t].block,n=blockChance(u,'front');return b?`<div class="blk">Block <b class="${n>b+.001?'up':n<b-.001?'down':''}">${pct(n)}</b> front, <b class="${n>b+.001?'up':n<b-.001?'down':''}">${pct(blockChance(u,'side'))}</b> side</div>`:'<div class="blk">Never blocks</div>'};
-function card(u){const t=T[u.t],hp=Math.round(u.hp),st=[u.venom&&`Venom for ${u.venom} turns`,u.root&&`Rooted for ${u.root} turns`,u.g>0&&`Guard tired by ${u.g} block${u.g>1?'s':''}`,u.wait&&phase==='play'&&`Resting for ${u.wait} more turns`].filter(Boolean);return`<div class="who"><img alt="" src="${PORT[u.t]}"><div><h2>${t.name}</h2><div class="els">${typ(t,1)}</div><div class="hp t${u.side}"><i style="width:${100*hp/t.hp}%"></i><b>${hp} / ${t.hp}</b></div>${u.sh?`<div class="shd"><i style="width:${Math.min(100,100*u.sh/T.sphinx.dmg)}%"></i><b>Shield ${u.sh}</b></div>`:''}${blockLine(u)}</div></div>${u.sh?`<p class="hint"><b>Water shield: soaks up the next ${u.sh} damage.</b></p>`:''}${st.length?`<p class="hint"><b>${st.join('. ')}.</b></p>`:''}<p class="hint how">${t.how}</p>${statRow(t).replace(/<span>Health.*?<\/span>/,'').replace(/<span>Block.*?<\/span>/,'')}`}
+function card(u){const t=T[u.t],hp=Math.round(u.hp),st=[u.venom&&`Venom for ${u.venom} turns`,u.root&&`Rooted for ${u.root} turns`,u.g>0&&`Guard tired by ${u.g} block${u.g>1?'s':''}`,u.wait&&phase==='play'&&`Resting for ${u.wait} more turns`].filter(Boolean);return`<div class="who"><img alt="" src="${PORT[u.re?'reborn':u.t]}"><div><h2>${t.name}</h2><div class="els">${typ(t,1)}</div><div class="hp t${u.side}"><i style="width:${100*hp/t.hp}%"></i><b>${hp} / ${t.hp}</b></div>${u.sh?`<div class="shd"><i style="width:${Math.min(100,100*u.sh/T.sphinx.dmg)}%"></i><b>Shield ${u.sh}</b></div>`:''}${blockLine(u)}${u.t==='phoenix'?`<div class="reb${u.re?' off':''}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${ELI.fire}"/></svg>${u.re?'Rebirth used':'Rebirth ready'}</div>`:''}</div></div>${u.sh?`<p class="hint"><b>Water shield: soaks up the next ${u.sh} damage.</b></p>`:''}${st.length?`<p class="hint"><b>${st.join('. ')}.</b></p>`:''}<p class="hint how">${t.how}</p>${statRow(t).replace(/<span>Health.*?<\/span>/,'').replace(/<span>Block.*?<\/span>/,'')}`}
 const RULES=`<details><summary>How to play</summary><p class="hint">On a computer: point at any piece to see its health and stats. Keys: M move, A attack, E end turn, U undo, Esc cancel.</p><ul class="hint"><li>Each turn you use one piece. It can move and act in either order, then you choose which way it faces.</li><li>Then it rests. Its ring turns gray, and pointing at it shows how many of your turns it sits out.</li><li>Pieces block from the front, half as well from the side and never from behind. Diagonally behind counts as behind. The game shows the exact squares an attack travels and the chance to hit before you commit.</li><li>Attacks that cover several squares hit everyone on them, your own pieces too: the Thornpike, Cinder Dragon, Basalt Golem and Phoenix. The Storm Djinn's lightning only jumps between enemies.</li><li>A piece that blocks turns to face its attacker, which can open its back to someone else.</li><li>Each piece's block chance is beside its health and changes as it fights. Every block tires the guard, so the next hit is more likely to land. A hit steadies it again, and more hits in a row raise it above its usual chance.</li><li>Magic ignores armor and cannot be blocked. Fire beats Nature, Nature beats Lightning, Lightning beats Water, and Water beats Fire, for 30% more damage.</li><li>A water bubble around a piece is a Sphinx's shield. It soaks up damage from any attack until it is used up, and the water level shows how much is left. That is not a block: it always works, and pushes, chills and roots still land.</li><li>End your turn on the glowing well in the middle to heal 6.</li><li>Wild magic: from turn 50 all damage keeps rising. From turn ${FADE} the island also drains every piece at the end of its side's turns, more and more, and the well runs dry.</li><li>Defeat every enemy to win. Pinch or use + and − to zoom, and drag to look around.</li></ul><p class="hint">Sound effects by elevenlabs.io</p></details>`;
 function lobbyHTML(){if(net.codes)return codeHTML();if(net.state!=='ok')return`<p class="hint">${net.state==='wait'?'Connecting to the match server…':'Two-device play is not available in this view. Open the page on claude.ai while signed in. You can still play the computer.'}</p>`;
   // one waiting match per player: yours, or the ones you can join
@@ -791,7 +816,7 @@ function panel(){const P=$('panel');let h='',dock='',acts='';if(phase!=='play')m
     if(netErr)dock='<p><b>Your move has not been sent yet.</b></p><button class="go" data-do="resend">Send it again</button>';
     else if(phase==='play'&&u&&!mine(u))dock=card(u);
     else if(phase==='play'&&u){const as=acted?[]:aims(G,u,u.x,u.y),k=T[u.t].kind,verb=k==='mend'?'Heal':k==='ward'?'Shield':'Attack',un=undo?'<button data-do="undo">Undo</button>':'';
-      dock=card(u)+(aim?`<div class="row"><button class="go" data-do="fire">${verb}</button><button data-do="noaim">Cancel</button></div><p class="hint">Orange squares show the path it takes. Click the target again to strike.${hits(G,u,u.x,u.y,...aim).some(h=>h.dmg>0&&G.u.find(o=>o.id===h.id).side===me)?' <b>This also hits your own piece.</b>':''}</p>`
+      dock=card(u)+(aim?`<div class="row"><button class="go" data-do="fire">${verb}</button><button data-do="noaim">Cancel</button></div><p class="hint">${k==='mend'?'Everyone marked is healed at once.':'Orange squares show the path it takes. Click the target again to strike.'}${hits(G,u,u.x,u.y,...aim).some(h=>h.dmg>0&&G.u.find(o=>o.id===h.id).side===me)?' <b>This also hits your own piece.</b>':''}</p>`
       :mode==='face'?`<div class="row"><button class="go" data-do="end">End turn</button>${un}</div><p class="hint">Click an arrow on the board to choose which way it faces.</p>`
       :`<div class="row"><button data-do="move" aria-pressed="${mode==='move'}" ${moved||u.root?'disabled':''}>Move</button><button data-do="act" aria-pressed="${mode==='act'}" ${as.length?'':'disabled'}>${verb}</button><button data-do="face">${moved||acted?'End turn':'Turn only'}</button>${un}</div>${mode==='move'&&u.root?'<p class="hint">Rooted: it cannot move.</p>':!as.length&&!acted?'<p class="hint">Nothing in range from here.</p>':''}`)}
     if(menu)h=`<div class="row">${kind==='net'?'<button data-do="leave">Back to menu</button>':'<button data-do="fresh">New match</button>'}<button data-do="quit">${quitArm?'Click again to give up':'Give up this match'}</button><button data-do="cut" aria-pressed="${cfg.cut!==false}">Close-ups ${cfg.cut===false?'off':'on'}</button></div><div>${musicRow()}</div>`+RULES}
@@ -913,7 +938,7 @@ const click=e=>{const b=e.target.closest('button[data-do],button[data-kind],butt
   else if(d.do==='copy'){const u=link();(navigator.clipboard?.writeText(u)||Promise.reject()).then(()=>{b.textContent='Copied. Now send it to them'},()=>{prompt('Copy this link:',u)})}
   else if(d.do==='quit'){if(!quitArm){quitArm=1;quitT=setTimeout(()=>{quitArm=0;if(phase==='play')panel()},3000);return panel()}disarm();if(kind==='net'){if(net.pumping||net.unsent)return;run++;G=clone(net.doc.G);G.win=1-me;net.send({side:me,quit:1});next()}else{run++;G.win=1-me;next()}}
   else if(busy||phase==='over')return;
-  else if(d.do==='start')begin();else if(d.do==='pass')finish(null);else if(d.do==='move'||d.do==='act'){mode=d.do;aim=null;draw()}else if(d.do==='face'){aim=null;mode='face';draw()}
+  else if(d.do==='start')begin();else if(d.do==='pass')finish(null);else if(d.do==='move'||d.do==='act'){mode=d.do;aim=d.do==='act'&&u&&T[u.t].kind==='mend'?aims(G,u,u.x,u.y)[0]||null:null;draw()}else if(d.do==='face'){aim=null;mode='face';draw()}
   else if(d.do==='noaim'){aim=null;draw()}else if(d.do==='fire'&&u&&aim)doAct(u);else if(d.do==='end'&&u)finish(u);
   else if(d.do==='undo'&&undo&&u){Object.assign(u,undo);undo=null;moved=false;rec=null;mode='move';aim=null;draw()}};for(const i of['panel','dock','acts'])$(i).addEventListener('click',click);
 const mute=()=>{$('mute').textContent=cfg.mute?'Effects off':'Effects on'};$('mute').onclick=()=>{cfg.mute=!cfg.mute;mute();save();panel()};
