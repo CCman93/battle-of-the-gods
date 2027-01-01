@@ -518,8 +518,6 @@ SCULPT.kraken=(s,c)=>{const K=0xc4487e,J=0xe08a4c,D=0x33233a,CR=0xffecc4,Y=0xffe
   // the other arm holds the lid
   s.part('off',[-.2,.93,.08]);s.limb(K,[[-.14,.92,.06],[-.36,1,.12],[-.5,1.02,.2],[-.46,1.1,.3]],[.075,.065,.055,.045]);
   s.lathe(J,[[0,-.02],[.2,-.02],[.21,0],[.2,.02],[.12,.045],[0,.05]],[-.47,1.12,.34],[1.35,0,.25]);s.ring(c.main,[-.47,1.12,.35],.17,.028,[-.22,-.25,0]);s.ball(GOLD,[-.47,1.135,.41],.05,undefined,'s');s.part()};
-// small sparks around the rim of a charged jar
-function rimSparks(){if(!GEO.spark){const s=Sculpt();s.plate(0xfff3a8,[[0,0],[.05,.09],[.015,.1],[.075,.22],[-.02,.12],[.015,.11],[-.03,.02]],[0,0,0],[0,0,0],.008,'g');GEO.spark=s.done()}const g=new THREE.Group();for(let i=0;i<6;i++){const a=1.25+i*.76,m=new THREE.Mesh(Object.values(GEO.spark)[0],mats().g);m.position.set(Math.sin(a)*.33,.9,Math.cos(a)*.33);m.rotation.set(0,a,(i%2?-.7:.6));m.scale.setScalar(1.25);m.visible=i%3!==1;m.raycast=()=>{};g.add(m)}return g}
 
 const FLOAT={gryph:.18,phoenix:.12,drake:.08,djinn:.12},SIZE={drake:1.12,golem:1.04,treant:1.04,hydra:1.02,mino:1};
 SIZE.kraken=.85;
@@ -539,7 +537,7 @@ function creature(t,side,re){const k=t+side+(re?'r':'');if(!GEO[k]){const s=Scul
   b.scale.setScalar(SIZE[t]||1);b.position.y=.1;rig.add(b);g.add(rig);g.body=b;g.rig=rig;g.parts=parts;g.t=t;
   if(!GEO['base'+side]){const q=Sculpt(),c=TEAMC[side];q.lathe(DK,[[0,0],[.43,0],[.44,.03],[.4,.09],[0,.09]]);q.ring(c.main,[0,.05,0],.425,.03,[1.57,0,0]);q.plate(c.main,[[-.13,0],[.13,0],[0,.17]],[0,.085,.4],[1.57,0,0],.05);GEO['base'+side]=q.done()}
   for(const[n,geo]of Object.entries(GEO['base'+side])){const m=new THREE.Mesh(geo,mm[n]);m.castShadow=m.receiveShadow=true;m.own=mm[n];if(n!=='g')m.add(new THREE.Mesh(geo,mm.ink));(g.base=g.base||[]).push(m);g.add(m)}
-  g.re=!!re;if(re)g.add(flames(mm));if(g.charge)b.add(g.sparks=rimSparks());return g}
+  g.re=!!re;if(re)g.add(flames(mm));return g}
 // ===== Animation: each entry is part:{property:[wind-up, strike]}. r* are turns, x/y/z are shifts. =====
 const ATTACK={
  oath:{arm:{rx:[-1.7,.55]},off:{z:[-.05,-.12]},rig:{ry:[.35,-.3],rx:[-.12,.2],z:[-.14,.34]}},
@@ -781,7 +779,6 @@ let frame=0,last=0,slow=0,ratio=0;function loop(t){requestAnimationFrame(loop);f
   // if the graphics card struggles, draw fewer pixels rather than fewer frames
   if(!calm&&frame>40&&!document.hidden){slow=slow*.96+dt*.04;if(slow>.034&&R.getPixelRatio()>.7){ratio=R.getPixelRatio()*.8;R.setPixelRatio(ratio);fit();slow=.016}}
   for(const[id,m]of units){const u=m.u,fl=FLOAT[u.t];if(!calm){m.g.body.position.y=.1+(fl?fl+Math.sin(t/480+id)*.05:0);const k=(SIZE[u.t]||1);m.g.body.scale.set(k,k*(1+Math.sin(t/700+id*2)*.012),k)}}
-  if(!calm)for(const m of units.values())if(m.g.lit===3){const k=Math.floor(t/90)+m.u.id*5;m.g.sparks.children.forEach((q,i)=>q.visible=(k*7+i*5)%11<3)}
   if(sky&&!calm)sky.step(dt,t/1000);hoverTick();R.render(scene,cam);dirty=false}
 function sync(){dirty=true;const live=new Set();
   for(const u of G.u){if(u.dead)continue;live.add(u.id);let m=units.get(u.id);if(!m||m.u.t!==u.t||m.g.re!==!!u.re){if(m)drop(u.id);m={g:creature(u.t,u.side,u.re)};scene.add(m.g);units.set(u.id,m)}
@@ -789,7 +786,7 @@ function sync(){dirty=true;const live=new Set();
     if(u.sh>0){if(!m.bub)m.g.add(m.bub=bubble());fill(m,u.sh)}else unbub(m);
     const off=u.wait>0&&phase!=='setup';for(const b of m.g.base)b.material=off?MATS.rest:b.own;
     // the Kraken's jar: dark after a slam, a third of the lights come back each turn it rests
-    if(m.g.charge){const lit=phase==='setup'?3:Math.max(0,3-u.wait);m.g.lit=lit;m.g.charge.forEach(q=>q.material=q.lv<=lit?MATS.g:MATS.dim);m.g.sparks.visible=lit===3}}
+    if(m.g.charge){const lit=phase==='setup'?3:Math.max(0,3-u.wait);m.g.charge.forEach(q=>q.material=q.lv<=lit?MATS.g:MATS.dim)}}
   for(const id of[...units.keys()])if(!live.has(id))drop(id);ices()}
 // raised ice: it shoots up when it is made, sinks a little on its last turns and drops away when it melts
 const iceKey=(x,y)=>x+y*N;let iceDir=1;
